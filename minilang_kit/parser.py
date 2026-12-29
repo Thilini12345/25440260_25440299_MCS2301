@@ -1,4 +1,4 @@
-"""Recursive-descent parser for MiniLang (Task 2) - TO BE WRITTEN.
+"""Recursive-descent parser for MiniLang (Task 2).
 
 The helper methods below handle the token stream and produce parse errors
 in the required format. Write one parse_... method per nonterminal of your
@@ -49,8 +49,23 @@ class Parser:
 
     def parse_program(self) -> Node:
         node = self.parse_expr()
-        self.expect("EOF")          # the whole input must be one expression
+        self.expect("EOF")  # the whole input must be one expression
         return node
+
+    def parse_expr(self) -> Node:
+        return self.parse_comparison()
+
+    def parse_comparison(self) -> Node:
+        left = self.parse_additive()
+        for op in ("<", "==", "<=", "!="):
+            if self.match("OP", op):
+                right = self.parse_additive()
+                return BinOp(op, left, right)
+        return left
+
+    def parse_additive(self) -> Node:
+        return self.parse_primary()  # temporary
+
     def parse_primary(self) -> Node:
         if self.check("INT"):
             token = self.advance()
@@ -61,12 +76,6 @@ class Parser:
             return Bool(False)
         tok = self.peek()
         raise ParseError(tok.line, tok.col, "expression")
-
-    def parse_additive(self) -> Node:
-        return self.parse_primary()    # temporary
-
-    def parse_expr(self) -> Node:
-        return self.parse_additive()
 
 
 def parse(source: str) -> Node:
