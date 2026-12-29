@@ -77,7 +77,6 @@ class Parser:
     def parse_additive(self) -> Node:
         return self.parse_primary()  # temporary
 
-
     def parse_primary(self) -> Node:
         if self.check("INT"):
             token = self.advance()
@@ -92,6 +91,10 @@ class Parser:
             return node
         if self.check("IDENT"):
             token = self.advance()
+            if self.match("OP", "("):
+                arg = self.parse_expr()
+                self.expect("OP", ")")
+                return Call(token.value, arg)
             return Var(token.value)
         tok = self.peek()
         raise ParseError(tok.line, tok.col, "expression")
