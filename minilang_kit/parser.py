@@ -90,6 +90,9 @@ class Parser:
             node = self.parse_expr()
             self.expect("OP", ")")
             return node
+        if self.check("IDENT"):
+            token = self.advance()
+            return Var(token.value)
         tok = self.peek()
         raise ParseError(tok.line, tok.col, "expression")
 def parse(source: str) -> Node:
