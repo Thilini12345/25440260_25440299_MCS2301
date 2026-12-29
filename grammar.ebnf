@@ -1,0 +1,48 @@
+Program    = Expr ;
+
+Expr       = "if", Expr, "then", Expr, "else", Expr
+
+           | "let", "fun", Ident, "(", Ident, ")", "=", Expr, "in", Expr
+
+           | "let", Ident, "=", Expr, "in", Expr
+
+           | Or ;
+
+Or         = And, { "or", And } ;
+
+And        = Not, { "and", Not } ;
+
+Not        = "not", Not | Comparison ;
+
+Comparison = Additive, [ ( "<" | "==" | "<=" | "!=" ), Additive ] ;
+
+Additive   = Term, { ( "+" | "-" ), Term } ;
+
+Term       = Unary, { ( "*" | "/" ), Unary } ;
+
+Unary      = "-", Unary | Power ;
+
+Power      = Primary, [ "^", Unary ] ;
+
+Primary    = Int | "true" | "false" | Ident, [ "(", Expr, ")" ]
+
+           | "(", Expr, ")" ;
+
+Ident      = Letter, { Letter | Digit | "_" } ;   (* but not a keyword *)
+
+Int        = Digit, { Digit } ;
+
+Letter     = "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i" | "j"
+
+           | "k" | "l" | "m" | "n" | "o" | "p" | "q" | "r" | "s" | "t"
+
+           | "u" | "v" | "w" | "x" | "y" | "z" | "A" | "B" | "C" | "D"
+
+           | "E" | "F" | "G" | "H" | "I" | "J" | "K" | "L" | "M" | "N"
+
+           | "O" | "P" | "Q" | "R" | "S" | "T" | "U" | "V" | "W" | "X"
+
+           | "Y" | "Z" ;
+
+Digit      = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
+ 
