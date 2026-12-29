@@ -9,17 +9,17 @@ It is written in Python and uses only the standard library, so there is nothing 
 
 ## What is provided
 
-| File | Contents |
+| File | 
 |---|---|
-| `minilang.py` | Command-line entry point (`run`, `ast`, `check`), already in the required format |
-| `minilang_kit/lexer.py` | Complete lexer with line:column positions and `#` comments |
-| `minilang_kit/ast_nodes.py` | AST node classes; `sexp()` prints the required S-expression |
-| `minilang_kit/errors.py` | `ParseError`, `TypeCheckError`, `RuntimeErrorML`, which print the required one-line messages |
-| `minilang_kit/parser.py` | Parser skeleton with token helpers (`peek`, `match`, `expect`); **you write the grammar methods** |
-| `minilang_kit/typechecker.py` | **To be written** (Task 3) |
-| `minilang_kit/interpreter.py` | **To be written** (Task 4) |
-| `run_tests.py` | Test runner; also writes `results.txt` |
-| `tests/public/` | The five public test programs |
+| `minilang.py` | 
+| `minilang_kit/lexer.py` | 
+| `minilang_kit/ast_nodes.py` | 
+| `minilang_kit/errors.py` |
+| `minilang_kit/parser.py` | 
+| `minilang_kit/typechecker.py` | 
+| `minilang_kit/interpreter.py` | 
+| `run_tests.py` |
+| `tests/public/` | 
 
 You may extend or replace any of these files.
 
