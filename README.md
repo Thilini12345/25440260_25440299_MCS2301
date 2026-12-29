@@ -9,15 +9,17 @@ It is written in Python and uses only the standard library, so there is nothing 
 
 ## What is provided
 
--`minilang.py` |
-|`minilang_kit/lexer.py` |
-| `minilang_kit/ast_nodes.py` | 
-| `minilang_kit/errors.py` |
-| `minilang_kit/parser.py` | 
-| `minilang_kit/typechecker.py` | 
-| `minilang_kit/interpreter.py` | 
-| `run_tests.py` |
-| `tests/public/` | 
+## Files
+
+- `minilang.py` – command-line entry point (`run`, `ast`, `check`)
+- `minilang_kit/lexer.py` – lexer with line:column positions and `#` comments
+- `minilang_kit/ast_nodes.py` – AST node classes and S-expression printing
+- `minilang_kit/errors.py` – parse, type and runtime error messages
+- `minilang_kit/parser.py` – recursive-descent parser
+- `minilang_kit/typechecker.py` – type checker (Task 3)
+- `minilang_kit/interpreter.py` – interpreter with static and dynamic scoping (Task 4)
+- `run_tests.py` – test runner that also writes `results.txt`
+- `tests/public/` – the five public test programs
 
 You may extend or replace any of these files.
 
