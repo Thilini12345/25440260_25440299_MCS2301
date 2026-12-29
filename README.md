@@ -30,27 +30,14 @@ It is written in Python and uses only the standard library, so there is nothing 
     python minilang.py run FILE --scope=static
     python minilang.py run FILE --scope=dynamic
 
-Until you implement a part, the command prints `NOT IMPLEMENTED: ...`.
 
-## Writing test programs
-
-Put the expected output in comments at the top of each `.ml` file, one line per command:
-
-    # expect ast: (+ 1 (* 2 3))
-    # expect check: OK
-    # expect static: 7
-    # expect dynamic: 7
-    1 + 2 * 3
-
-Keys are `ast`, `check`, `static` and `dynamic`. For errors, the expected text only has to be the start of the output, so `# expect check: TYPE ERROR` accepts any type-error message, and `# expect ast: PARSE ERROR at 3:11` accepts any wording of the expected token. Comment lines count when line numbers are reported.
 
 ## Running the tests
 
     python run_tests.py                 # every .ml file under tests/
     python run_tests.py tests/public    # one folder only
 
-The runner prints PASS or FAIL for each expectation and writes every command and its actual output to `results.txt`, which you submit in your repository.
+
 
 ## Variant notes
-
-Your group implements two extra constructs (A from d1, B from d2; see the assignment sheet). The lexer already produces the tokens for every variant (`%`, `<=`, `!=`, `,` and `-`). The words `xor` and `max` come out as `IDENT` tokens; add the one you need to `VARIANT_KEYWORDS` in `lexer.py` if you want it treated as a keyword. `Neg` and `Max` nodes are provided for variants 0/5 and 2/7; the other variants use `BinOp`.
+d1 = 0, d2 = 9: right-associative ^, unary minus, <= and !=
