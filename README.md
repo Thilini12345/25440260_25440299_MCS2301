@@ -21,7 +21,7 @@ It is written in Python and uses only the standard library, so there is nothing 
 - `run_tests.py` – test runner that also writes `results.txt`
 - `tests/public/` – the five public test programs
 
-You may extend or replace any of these files.
+
 
 ## Commands
 
