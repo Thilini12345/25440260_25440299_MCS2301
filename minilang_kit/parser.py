@@ -42,6 +42,7 @@ class Parser:
         """Consume the next token, or raise a parse error at its position."""
         if self.check(kind, value):
             return self.advance()
+                
         tok = self.peek()
         wanted = value if value is not None else kind.lower()
         raise ParseError(tok.line, tok.col, wanted)
@@ -76,6 +77,7 @@ class Parser:
     def parse_additive(self) -> Node:
         return self.parse_primary()  # temporary
 
+
     def parse_primary(self) -> Node:
         if self.check("INT"):
             token = self.advance()
@@ -84,9 +86,11 @@ class Parser:
             return Bool(True)
         if self.match("KEYWORD", "false"):
             return Bool(False)
+        if self.match("OP", "("):
+            node = self.parse_expr()
+            self.expect("OP", ")")
+            return node
         tok = self.peek()
         raise ParseError(tok.line, tok.col, "expression")
-
-
 def parse(source: str) -> Node:
     return Parser(tokenize(source)).parse_program()
