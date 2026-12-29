@@ -1,0 +1,2 @@
+[Expr [Or [And [Not [Comparison [Additive [Term [Unary [Power [Primary [Int [Digit '2']]] '^' [Unary [Power [Primary [Int [Digit '3']]] '^' [Unary [Power [Primary [Int [Digit '2']]]]]]]]]] '-' [Term [Unary [Power [Primary [Int [Digit '4']]]]]] '-' [Term [Unary [Power [Primary [Int [Digit '1']]]]] '*' [Unary [Power [Primary [Int [Digit '0']]]]]]]]]]]]
+[Expr [Or [And [Not [Comparison [Additive [Term [Unary '-' [Unary [Power [Primary [Int [Digit '2']]] '^' [Unary [Power [Primary [Int [Digit '2']]]]]]]] '*' [Unary [Power [Primary [Int [Digit '3']]]]]]]]]]]]
