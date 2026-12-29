@@ -1,6 +1,11 @@
-# MiniLang starter kit (Python)
+# MiniLang – MCS2301 Group Assignment
 
-MCS2301 Principles of Programming Languages. Python 3.10 or later, standard library only.
+his is our implementation of MiniLang for MCS2301 Principles of Programming Languages.
+It is written in Python and uses only the standard library, so there is nothing to install or build.
+
+## Members
+- PGT Madhushika – 25440260
+- RMNJK Rajapaksha – 25440299
 
 ## What is provided
 
