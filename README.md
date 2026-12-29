@@ -9,8 +9,8 @@ It is written in Python and uses only the standard library, so there is nothing 
 
 ## What is provided
 
--`minilang.py` 
-- `minilang_kit/lexer.py` 
+-`minilang.py` |
+|`minilang_kit/lexer.py` |
 | `minilang_kit/ast_nodes.py` | 
 | `minilang_kit/errors.py` |
 | `minilang_kit/parser.py` | 
