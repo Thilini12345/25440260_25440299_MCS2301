@@ -41,3 +41,7 @@ It is written in Python and uses only the standard library, so there is nothing 
 
 ## Variant notes
 d1 = 0, d2 = 9: right-associative ^, unary minus, <= and !=
+
+
+## YouTube Link: 
+update the link
