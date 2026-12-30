@@ -75,7 +75,19 @@ class Parser:
         return left
 
     def parse_additive(self) -> Node:
-        return self.parse_unary()  # temporary
+        left = self.parse_term()
+        while self.check("OP", "+") or self.check("OP", "-"):
+            op = self.advance().value
+            left = BinOp(op, left, self.parse_term())
+        return left
+
+
+    def parse_term(self) -> Node:
+        left = self.parse_unary()
+        while self.check("OP", "*") or self.check("OP", "/"):
+            op = self.advance().value
+            left = BinOp(op, left, self.parse_unary())
+        return left
 
     def parse_unary(self) -> Node:
         if self.match("OP", "-"):
