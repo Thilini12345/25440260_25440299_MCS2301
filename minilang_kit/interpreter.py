@@ -7,15 +7,33 @@ Integer division rounds toward zero, so (0 - 7) / 2 is -3. Python's // rounds
 down (-7 // 2 is -4), so do not use it directly for negative operands.
 A negative exponent in ^ is a run-time error.
 """
-from .ast_nodes import Node
+from .ast_nodes import Node, Num, Bool, Var, BinOp, Neg, Call, Not, Let, If, FunDef
 from .errors import RuntimeErrorML  # noqa: F401  (you will need it)
 
 
 def evaluate(node: Node, env: dict, scope: str):
-    # TODO: one case per node type. Under static scoping a function value
-    # must remember its defining environment (a closure); under dynamic
-    # scoping the body is evaluated in the environment at the call.
-    raise NotImplementedError("interpreter not implemented yet")
+      
+    if isinstance(node, Num):
+        return node.value
+
+    if isinstance(node, Bool):
+        return node.value
+
+    if isinstance(node, Neg):
+        return -evaluate(node.expr, env, scope)
+
+    if isinstance(node, BinOp):
+        left = evaluate(node.left, env, scope)
+        right = evaluate(node.right, env, scope)
+
+        if node.op == "+":
+            return left + right
+        if node.op == "-":
+            return left - right
+        if node.op == "*":
+            return left * right
+
+    raise RuntimeErrorML("unsupported expression")
 
 
 def format_value(value) -> str:
