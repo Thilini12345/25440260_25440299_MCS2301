@@ -4,16 +4,26 @@ Follow your attribute grammar: the environment `env` is the inherited
 attribute (variable name -> type) and the returned type is the synthesised
 attribute. Raise TypeCheckError(message) for type errors.
 """
-from .ast_nodes import Node
+from .ast_nodes import Node, Num, Bool, Var, BinOp, Neg, Call, Not, Let, If, FunDef
 from .errors import TypeCheckError  # noqa: F401  (you will need it)
 
 INT, BOOL, FUN = "int", "bool", "int -> int"
 
 
 def type_of(node: Node, env: dict[str, str]) -> str:
-    # TODO: one case per node type
-    raise NotImplementedError("type checker not implemented yet")
+    if isinstance(node, Num):
+        return INT
 
+    if isinstance(node, Bool):
+        return BOOL
+
+    if isinstance(node, Neg):
+        inner = type_of(node.expr, env)
+        if inner == INT:
+            return INT
+        raise TypeCheckError("Unary minus requires an integer")
+
+    raise TypeCheckError("unsupported expression")
 
 def check(node: Node) -> str:
     return type_of(node, {})
