@@ -43,13 +43,6 @@ The following features are included in our implementation:
 Python is required to run the interpreter.
 Open a terminal in the project directory and use the following commands.
 
-## Display the Abstract Syntax Tree:
-
-- python minilang.py ast FILE
-
-## Check the program types:
-
-
 
 | Task | Command |
 |------|---------|
