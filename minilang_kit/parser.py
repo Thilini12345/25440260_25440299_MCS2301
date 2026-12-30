@@ -75,8 +75,18 @@ class Parser:
         return left
 
     def parse_additive(self) -> Node:
-        return self.parse_primary()  # temporary
+        return self.parse_unary()  # temporary
 
+    def parse_unary(self) -> Node:
+        if self.match("OP", "-"):
+            return Neg(self.parse_unary())
+        return self.parse_power()
+
+    def parse_power(self) -> Node:
+        left = self.parse_primary()
+        if self.match("OP", "^"):
+            return BinOp("^", left, self.parse_unary())
+        return left
     def parse_primary(self) -> Node:
         if self.check("INT"):
             token = self.advance()
