@@ -27,6 +27,12 @@ def type_of(node: Node, env: dict[str, str]) -> str:
             raise TypeCheckError(f"undeclared variable {node.name}")
         return env[node.name]
 
+    if isinstance(node, Let):
+        value_type = type_of(node.value, env)
+        new_env = dict(env)
+        new_env[node.name] = value_type
+        return type_of(node.body, new_env)
+        
     if isinstance(node, BinOp):
         left = type_of(node.left, env)
         right = type_of(node.right, env)
