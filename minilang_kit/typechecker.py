@@ -45,6 +45,35 @@ def type_of(node: Node, env: dict[str, str]) -> str:
             raise TypeCheckError("If branches must have the same type")
 
         return then_type
+
+    if isinstance(node, FunDef):
+        body_env = dict(env)
+        body_env[node.param] = INT
+
+        body_type = type_of(node.body, body_env)
+
+        if body_type != INT:
+            raise TypeCheckError("Function body must return an integer")
+
+        rest_env = dict(env)
+        rest_env[node.name] = FUN
+
+        return type_of(node.rest, rest_env)
+
+    if isinstance(node, Call):
+        if node.name not in env:
+            raise TypeCheckError(f"undeclared function {node.name}")
+
+        if env[node.name] != FUN:
+            raise TypeCheckError(f"{node.name} is not a function")
+
+        arg_type = type_of(node.arg, env)
+
+        if arg_type != INT:
+            raise TypeCheckError("Function argument must be an integer")
+
+        return INT
+
     if isinstance(node, BinOp):
         left = type_of(node.left, env)
         right = type_of(node.right, env)
