@@ -22,6 +22,10 @@ def type_of(node: Node, env: dict[str, str]) -> str:
         if inner == INT:
             return INT
         raise TypeCheckError("Unary minus requires an integer")
+    if isinstance(node, Var):
+        if node.name not in env:
+            raise TypeCheckError(f"undeclared variable {node.name}")
+        return env[node.name]
 
     if isinstance(node, BinOp):
         left = type_of(node.left, env)
