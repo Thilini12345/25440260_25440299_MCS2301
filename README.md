@@ -53,12 +53,12 @@ Open a terminal in the project directory and use the following commands.
 | Run using static scoping | `python minilang.py run tests/scoping_one.ml --scope=static` |
 | Run using dynamic scoping | `python minilang.py run tests/scoping_one.ml --scope=dynamic` |
 
-
+```bash
 python minilang.py ast tests/scoping_one.ml
 python minilang.py check tests/scoping_one.ml
 python minilang.py run tests/scoping_one.ml --scope=static
 python minilang.py run tests/scoping_one.ml --scope=dynamic
-
+```
 
 > Replace `FILE` with the path to a MiniLang source file.
 
