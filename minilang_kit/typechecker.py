@@ -23,6 +23,15 @@ def type_of(node: Node, env: dict[str, str]) -> str:
             return INT
         raise TypeCheckError("Unary minus requires an integer")
 
+    if isinstance(node, BinOp):
+        left = type_of(node.left, env)
+        right = type_of(node.right, env)
+
+        if node.op in ("+", "-", "*", "/", "^"):
+            if left != INT or right != INT:
+                raise TypeCheckError("Arithmetic operations require integers")
+            return INT
+
     raise TypeCheckError("unsupported expression")
 
 def check(node: Node) -> str:
