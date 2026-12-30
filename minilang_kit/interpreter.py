@@ -1,4 +1,3 @@
-
 """Interpreter for MiniLang (Task 4).
  
 scope is 'static' or 'dynamic'. Raise RuntimeErrorML(message) for run-time
@@ -56,7 +55,9 @@ def evaluate(node: Node, env: dict, scope: str):
     if isinstance(node, BinOp):
         left = evaluate(node.left, env, scope)
         right = evaluate(node.right, env, scope)
- 
+        if node.op in ("+", "-", "*", "/", "^", "<", "<="):
+            if type(left) is not int or type(right) is not int:
+                raise RuntimeErrorML("Operators require integer operands")
         if node.op == "+":
             return left + right
  
