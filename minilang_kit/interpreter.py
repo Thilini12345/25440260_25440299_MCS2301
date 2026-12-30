@@ -32,6 +32,18 @@ def evaluate(node: Node, env: dict, scope: str):
             return left - right
         if node.op == "*":
             return left * right
+        if node.op == "/":
+            if right == 0:
+                raise RuntimeErrorML("division by zero")
+            result = abs(left) // abs(right)
+            if (left < 0) != (right < 0):
+                result = -result
+            return result
+
+        if node.op == "^":
+            if right < 0:
+                raise RuntimeErrorML("negative exponent")
+            return left ** right
 
     raise RuntimeErrorML("unsupported expression")
 
