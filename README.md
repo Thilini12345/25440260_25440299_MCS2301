@@ -48,17 +48,17 @@ Open a terminal in the project directory and use the following commands.
 
 | Task | Command |
 |------|---------|
-| Display the Abstract Syntax Tree | `python minilang.py ast FILE` |
-| Check the program types | `python minilang.py check FILE` |
-| Run using static scoping | `python minilang.py run FILE --scope=static` |
-| Run using dynamic scoping | `python minilang.py run FILE --scope=dynamic` |
+| Display the Abstract Syntax Tree | `python minilang.py ast tests/scoping_one.ml` |
+| Check the program types | `python minilang.py check tests/scoping_one.ml` |
+| Run using static scoping | `python minilang.py run tests/scoping_one.ml --scope=static` |
+| Run using dynamic scoping | `python minilang.py run tests/scoping_one.ml --scope=dynamic` |
 
-```bash
-python minilang.py ast FILE
-python minilang.py check FILE
-python minilang.py run FILE --scope=static
-python minilang.py run FILE --scope=dynamic
-```
+
+python minilang.py ast tests/scoping_one.ml
+python minilang.py check tests/scoping_one.ml
+python minilang.py run tests/scoping_one.ml --scope=static
+python minilang.py run tests/scoping_one.ml --scope=dynamic
+
 
 > Replace `FILE` with the path to a MiniLang source file.
 
