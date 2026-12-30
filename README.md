@@ -116,4 +116,4 @@ These variants are used for the required language features, including:
 
 The video demonstrates our MiniLang implementation, including the main features, execution examples, scoping behaviour and testing.
 
-**YouTube Link:** 
+**YouTube Link:** https://youtu.be/yeYKpea-OoU
