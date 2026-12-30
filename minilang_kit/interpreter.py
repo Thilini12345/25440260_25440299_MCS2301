@@ -38,6 +38,21 @@ def evaluate(node: Node, env: dict, scope: str):
         if evaluate(node.cond, env, scope):
             return evaluate(node.then_branch, env, scope)
         return evaluate(node.else_branch, env, scope)
+    if isinstance(node, FunDef):
+        new_env = dict(env)
+        new_env[node.name] = (node.param, node.body, env)
+        return evaluate(node.rest, new_env, scope)
+    if isinstance(node, Call):
+        param, body, def_env = env[node.name]
+        arg = evaluate(node.arg, env, scope)
+ 
+        if scope == "static":
+            call_env = dict(def_env)
+        else:
+            call_env = dict(env)
+ 
+        call_env[param] = arg
+        return evaluate(body, call_env, scope)
     if isinstance(node, BinOp):
         left = evaluate(node.left, env, scope)
         right = evaluate(node.right, env, scope)
