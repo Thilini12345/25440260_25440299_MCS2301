@@ -73,7 +73,11 @@ def type_of(node: Node, env: dict[str, str]) -> str:
             raise TypeCheckError("Function argument must be an integer")
 
         return INT
-
+    if isinstance(node, Not):
+        inner = type_of(node.expr, env)
+        if inner != BOOL:
+            raise TypeCheckError("not requires a boolean")
+        return BOOL
     if isinstance(node, BinOp):
         left = type_of(node.left, env)
         right = type_of(node.right, env)
@@ -82,6 +86,15 @@ def type_of(node: Node, env: dict[str, str]) -> str:
             if left != INT or right != INT:
                 raise TypeCheckError("Arithmetic operations require integers")
             return INT
+        if node.op in ("<", "=="):
+            if left != INT or right != INT:
+                raise TypeCheckError("Comparison operators require integers")
+            return BOOL
+
+        if node.op in ("and", "or"):
+            if left != BOOL or right != BOOL:
+                raise TypeCheckError("Boolean operators require booleans")
+            return BOOL
 
     raise TypeCheckError("unsupported expression")
 
