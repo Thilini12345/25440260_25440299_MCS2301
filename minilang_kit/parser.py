@@ -55,6 +55,7 @@ class Parser:
         return node
  
    
+ 
     def parse_expr(self) -> Node:
         if self.match("KEYWORD", "if"):
             cond = self.parse_expr()
@@ -63,7 +64,28 @@ class Parser:
             self.expect("KEYWORD", "else")
             else_branch = self.parse_expr()
             return If(cond, then_branch, else_branch)
+ 
+        if self.match("KEYWORD", "let"):
+            if self.match("KEYWORD", "fun"):
+                name = self.expect("IDENT").value
+                self.expect("OP", "(")
+                param = self.expect("IDENT").value
+                self.expect("OP", ")")
+                self.expect("OP", "=")
+                body = self.parse_expr()
+                self.expect("KEYWORD", "in")
+                rest = self.parse_expr()
+                return FunDef(name, param, body, rest)
+ 
+            name = self.expect("IDENT").value
+            self.expect("OP", "=")
+            value = self.parse_expr()
+            self.expect("KEYWORD", "in")
+            body = self.parse_expr()
+            return Let(name, value, body)
+ 
         return self.parse_or()
+ 
  
  
     def parse_or(self) -> Node:
