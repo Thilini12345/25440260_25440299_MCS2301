@@ -60,8 +60,6 @@ python minilang.py run tests/scoping_one.ml --scope=static
 python minilang.py run tests/scoping_one.ml --scope=dynamic
 ```
 
-> Replace `FILE` with the path to a MiniLang source file.
-
 ## Scoping Modes
 
 Our interpreter supports two scoping methods:
