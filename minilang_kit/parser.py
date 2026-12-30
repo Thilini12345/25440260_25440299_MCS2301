@@ -54,8 +54,17 @@ class Parser:
         self.expect("EOF")  # the whole input must be one expression
         return node
  
+   
     def parse_expr(self) -> Node:
+        if self.match("KEYWORD", "if"):
+            cond = self.parse_expr()
+            self.expect("KEYWORD", "then")
+            then_branch = self.parse_expr()
+            self.expect("KEYWORD", "else")
+            else_branch = self.parse_expr()
+            return If(cond, then_branch, else_branch)
         return self.parse_or()
+ 
  
     def parse_or(self) -> Node:
         left = self.parse_and()
